@@ -177,7 +177,7 @@ export function FirstSection({
     .slice(0, 2);
 
   return (
-    <main className="w-full">
+    <section className="w-full">
       <MobileFrontLanding
         className="lg:hidden"
         mainStory={
@@ -203,7 +203,7 @@ export function FirstSection({
         {mainStoryPost?.title && mainStoryPost?.slug && (
           <header className="border-angle-ink border-b lg:pt-8 lg:pb-6 xl:pt-8 xl:pb-6">
             <Link href={`/post/${mainStoryPost.slug}`} className="group block">
-              <h1 className={leadHeadlineTitle}>{mainStoryPost.title}</h1>
+              <p className={leadHeadlineTitle}>{mainStoryPost.title}</p>
             </Link>
           </header>
         )}
@@ -226,6 +226,6 @@ export function FirstSection({
           </div>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

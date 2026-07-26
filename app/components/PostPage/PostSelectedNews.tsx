@@ -76,7 +76,7 @@ export default function PostSelectedNews({
                       fill
                     />
                     <span
-                      className="pointer-events-none absolute right-1 bottom-0.5 font-display font-bold text-[40px] text-news-primary-soft leading-none drop-shadow-sm"
+                      className="pointer-events-none absolute right-1 bottom-0.5 font-bold font-display text-[40px] text-news-primary-soft leading-none drop-shadow-sm"
                       aria-hidden
                     >
                       {rankLabel}
@@ -85,7 +85,7 @@ export default function PostSelectedNews({
                 ) : (
                   <div className="relative flex size-[76px] shrink-0 items-center justify-center bg-news-border font-sans text-[10px] text-news-muted">
                     <span
-                      className="pointer-events-none absolute right-1 bottom-0.5 font-display font-bold text-[40px] text-news-primary-soft leading-none"
+                      className="pointer-events-none absolute right-1 bottom-0.5 font-bold font-display text-[40px] text-news-primary-soft leading-none"
                       aria-hidden
                     >
                       {rankLabel}

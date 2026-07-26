@@ -151,7 +151,7 @@ export default async function EditorialRailsSection() {
         <OpinionFeaturedLead article={featured} />
 
         {rail.length > 0 ? (
-          <div className="border-t border-white/40 pt-6 md:pt-8">
+          <div className="border-white/40 border-t pt-6 md:pt-8">
             <div className="grid grid-cols-1 divide-y divide-white/40 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {rail.map((article) => (
                 <OpinionColumnCard key={article._id} article={article} />

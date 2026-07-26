@@ -59,7 +59,6 @@ function FeaturedStoryCarouselCard({
     <Link
       href={href}
       className="group block w-[280px] shrink-0 max-[520px]:w-[240px]"
-      aria-label={`Read article: ${post.title}`}
     >
       {coverData?.src ? (
         <div className={sectionLeadImageClassName("3/4")}>

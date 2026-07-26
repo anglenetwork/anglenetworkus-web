@@ -26,7 +26,10 @@ export async function POST(req: Request) {
     typeof body?.redirectTo === "string" ? body.redirectTo.trim() : "";
 
   if (!provider || !ALLOWED_PROVIDERS.has(provider)) {
-    return NextResponse.json({ error: "Unsupported provider" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Unsupported provider" },
+      { status: 400 },
+    );
   }
 
   if (!redirectTo) {

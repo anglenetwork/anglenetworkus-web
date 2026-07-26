@@ -109,14 +109,15 @@ describe("browser-auth", () => {
   });
 
   it("notifies subscribers on focus and custom auth events", async () => {
-    vi.mocked(fetch).mockImplementation(async () =>
-      new Response(
-        JSON.stringify({
-          authenticated: true,
-          user: { id: "user-1", email: null },
-        }),
-        { status: 200 },
-      ),
+    vi.mocked(fetch).mockImplementation(
+      async () =>
+        new Response(
+          JSON.stringify({
+            authenticated: true,
+            user: { id: "user-1", email: null },
+          }),
+          { status: 200 },
+        ),
     );
 
     const listener = vi.fn();

@@ -19,6 +19,7 @@ import {
   organizationJsonLdId,
 } from "@/app/lib/seo/publisher";
 import { getPublicSiteUrl } from "@/app/lib/seo/site-url";
+import { siteSocialLinks } from "@/app/lib/site-social-links";
 import { resolveOpenGraphImage } from "@/sanity/lib/utils";
 import { getHomepageCoverImage } from "@/app/lib/homepage/homepage-cover-image";
 import { loadHomepageHeroData } from "@/app/lib/homepage/load-homepage-hero-data";
@@ -70,6 +71,7 @@ export default async function Page() {
     siteUrl,
     logoUrl: og?.url ?? null,
     id: orgId,
+    sameAs: siteSocialLinks.map((s) => s.href),
   });
   const websiteLd = buildWebsiteJsonLd({
     siteName,

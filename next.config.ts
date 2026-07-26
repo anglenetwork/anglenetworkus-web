@@ -122,6 +122,8 @@ const nextConfig: NextConfig = {
 
   transpilePackages: [],
 
+  poweredByHeader: false,
+
   // 🔥 Image optimization tuned for Lighthouse & caching
   images: {
     remotePatterns: REMOTE_PATTERN_HOSTS.map((hostname) => ({

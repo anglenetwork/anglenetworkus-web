@@ -29,7 +29,9 @@ export default function ArticleActions({
           articleId={articleId}
           articleSlug={slug}
           articleTitle={title}
-          className={shareInDialogBelowLg ? AUTHOR_ACTION_ICON_CLASS : undefined}
+          className={
+            shareInDialogBelowLg ? AUTHOR_ACTION_ICON_CLASS : undefined
+          }
         />
       )}
       {showShare && shareInDialogBelowLg ? (

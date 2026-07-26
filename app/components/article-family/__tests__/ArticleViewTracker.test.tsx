@@ -80,10 +80,9 @@ describe("ArticleViewTracker", () => {
     const blob = vi.mocked(navigator.sendBeacon).mock.calls[0][1] as Blob;
     expect(blob.type).toBe("application/json");
     expect(blob.size).toBe(
-      new Blob(
-        [JSON.stringify({ articleId: "a1", articleType: "post" })],
-        { type: "application/json" },
-      ).size,
+      new Blob([JSON.stringify({ articleId: "a1", articleType: "post" })], {
+        type: "application/json",
+      }).size,
     );
     expect(fetch).not.toHaveBeenCalled();
     expect(localStorage.getItem("article-viewed:a1")).toBeTruthy();

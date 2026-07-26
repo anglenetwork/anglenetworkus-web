@@ -6,11 +6,13 @@ export type PublisherJsonLd = {
 };
 
 export type NewsMediaOrganizationJsonLd = {
+  "@context": "https://schema.org";
   "@type": "NewsMediaOrganization";
   "@id"?: string;
   name: string;
   url: string;
   logo?: { "@type": "ImageObject"; url: string };
+  sameAs?: string[];
 };
 
 export function buildPublisherJsonLd(args: {
@@ -37,8 +39,10 @@ export function buildNewsMediaOrganizationJsonLd(args: {
   siteUrl: string;
   logoUrl?: string | null;
   id?: string;
+  sameAs?: string[] | null;
 }): NewsMediaOrganizationJsonLd {
   const org: NewsMediaOrganizationJsonLd = {
+    "@context": "https://schema.org",
     "@type": "NewsMediaOrganization",
     name: args.siteName,
     url: args.siteUrl,
@@ -51,6 +55,13 @@ export function buildNewsMediaOrganizationJsonLd(args: {
       "@type": "ImageObject",
       url: args.logoUrl,
     };
+  }
+  const sameAs = (args.sameAs ?? []).filter(
+    (href): href is string =>
+      typeof href === "string" && href.trim().length > 0,
+  );
+  if (sameAs.length > 0) {
+    org.sameAs = sameAs;
   }
   return org;
 }

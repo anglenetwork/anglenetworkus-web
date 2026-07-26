@@ -13,7 +13,7 @@ function BreakingNewsLabel({
   return (
     <div
       className={cn(
-        "inline-flex items-center justify-center bg-news-primary px-2 py-2 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.08em] text-white",
+        "inline-flex items-center justify-center bg-news-primary px-2 py-2 font-bold font-sans text-[11px] text-white uppercase leading-none tracking-[0.08em]",
         className,
       )}
       {...props}

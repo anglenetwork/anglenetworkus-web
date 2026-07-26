@@ -75,7 +75,6 @@ function SecondSectionSecondaryRow({
       <Link
         href={`/post/${post.slug}`}
         className="group flex items-start gap-3"
-        aria-label={`Read article: ${post.title}`}
       >
         <div className="min-w-0 flex-1">
           <h3 className={categorySecondaryRowTitle.dark}>{post.title}</h3>
@@ -102,7 +101,6 @@ function SecondSectionSecondaryRow({
     <Link
       href={`/post/${post.slug}`}
       className="group divider-dashed mt-[26px] flex items-start justify-between gap-4 pt-[22px]"
-      aria-label={`Read article: ${post.title}`}
     >
       <div className="min-w-0 flex-1">
         <h3 className={secSubHeadline}>{post.title}</h3>
@@ -178,11 +176,7 @@ function SecondSectionLeadStory({
   }
 
   return (
-    <Link
-      href={`/post/${post.slug}`}
-      className="group block"
-      aria-label={`Read article: ${post.title || "Featured article"}`}
-    >
+    <Link href={`/post/${post.slug}`} className="group block">
       <div className={sectionLeadImageClassName("4/3")}>
         <ImageRenderer
           src={coverData.src}
@@ -222,7 +216,7 @@ export default function SecondSection({
 
   if (variant === "dark") {
     return (
-      <main className="rounded-lg bg-news-secondary">
+      <section className="rounded-lg bg-news-secondary">
         <div className="grid grid-cols-1 divide-y divide-dotted divide-white/30 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {validCategories.map((category) => {
             const [mainPost, secondPost] = category.posts;
@@ -245,7 +239,7 @@ export default function SecondSection({
             );
           })}
         </div>
-      </main>
+      </section>
     );
   }
 

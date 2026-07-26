@@ -33,7 +33,7 @@ export function FooterLegalBar() {
         )}
       </nav>
       <p className={footerCopyright}>
-        © 2025 The Angle LLC. All rights reserved.
+        © {new Date().getFullYear()} The Angle LLC. All rights reserved.
       </p>
     </div>
   );

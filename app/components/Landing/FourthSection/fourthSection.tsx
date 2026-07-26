@@ -33,11 +33,7 @@ function TechColumnLead({ article }: { article: FourthSectionTechPost }) {
   if (!coverData?.src) return null;
 
   return (
-    <Link
-      href={`/post/${article.slug}`}
-      className="group block"
-      aria-label={`Read article: ${article.title}`}
-    >
+    <Link href={`/post/${article.slug}`} className="group block">
       <div className={sectionLeadImageClassName("16/11")}>
         <ImageRenderer
           src={coverData.src}
@@ -72,7 +68,6 @@ function TechColumnSub({ article }: { article: FourthSectionTechPost }) {
         "group divider-dashed mt-[26px] flex items-start justify-between gap-[18px] pt-6",
         "max-[520px]:border-angle-hairline max-[520px]:border-t max-[520px]:bg-none",
       )}
-      aria-label={`Read article: ${article.title}`}
     >
       <div className="min-w-0 flex-1">
         <h3 className={techSubHeadline}>{article.title}</h3>

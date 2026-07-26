@@ -43,7 +43,6 @@ function SmallArticleRow({
       <Link
         href={article.href}
         className="group flex items-start gap-3"
-        aria-label={`Read article: ${article.title}`}
         data-article-category-slug={article.category?.slug ?? ""}
       >
         <div className="min-w-0 flex-1">
@@ -79,7 +78,6 @@ function SmallArticleRow({
           "divider-dashed pt-[22px] max-[520px]:border-angle-hairline max-[520px]:border-t max-[520px]:bg-none",
         !isFirst && "mt-[26px]",
       )}
-      aria-label={`Read article: ${article.title}`}
       data-article-category-slug={article.category?.slug ?? ""}
     >
       <div className="min-w-0 flex-1">
