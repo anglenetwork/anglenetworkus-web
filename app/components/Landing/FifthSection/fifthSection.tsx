@@ -38,7 +38,7 @@ export default function FifthSection({
 
   if (variant === "dark") {
     return (
-      <main className="rounded-lg bg-news-secondary">
+      <section className="rounded-lg bg-news-secondary">
         <div className="grid grid-cols-1 divide-y divide-dotted divide-white/30 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
           <FifthSectionFeaturedColumn
             category={leftCategory}
@@ -51,7 +51,7 @@ export default function FifthSection({
             variant="dark"
           />
         </div>
-      </main>
+      </section>
     );
   }
 

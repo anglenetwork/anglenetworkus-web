@@ -94,11 +94,7 @@ function SixthSectionLeadStory({
   }
 
   return (
-    <Link
-      href={articleHref}
-      className="group block"
-      aria-label={`Read article: ${article.title}`}
-    >
+    <Link href={articleHref} className="group block">
       <div className={sectionLeadImageClassName("4/3")}>
         <ImageRenderer
           src={coverData.src}
@@ -180,7 +176,7 @@ export default function SixthSection({
 
   if (variant === "dark") {
     return (
-      <main className="rounded-lg bg-news-secondary">
+      <section className="rounded-lg bg-news-secondary">
         <div className="grid grid-cols-1 divide-y divide-dotted divide-white/30 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {articles.map((article) => (
             <article
@@ -191,7 +187,7 @@ export default function SixthSection({
             </article>
           ))}
         </div>
-      </main>
+      </section>
     );
   }
 

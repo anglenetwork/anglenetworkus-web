@@ -20,7 +20,7 @@ export function JustInStaticImage({
   breakingNews,
   developingStory,
   imageAspectClassName = "aspect-[16/11]",
-  imageSizes = "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 300px",
+  imageSizes = "(min-width: 1024px) 300px, 1px",
   className = "mb-7 block",
 }: JustInStaticImageProps) {
   return (

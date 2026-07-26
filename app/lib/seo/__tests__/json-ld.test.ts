@@ -5,7 +5,10 @@ import {
   buildAuthorSameAsUrls,
   buildWebsiteJsonLd,
 } from "../json-ld";
-import { buildPublisherJsonLd } from "../publisher";
+import {
+  buildNewsMediaOrganizationJsonLd,
+  buildPublisherJsonLd,
+} from "../publisher";
 
 vi.mock("@/app/lib/seo/site-url", () => ({
   getPublicSiteUrl: () => "https://example.com",
@@ -127,5 +130,45 @@ describe("buildAuthorSameAsUrls", () => {
     expect(buildAuthorSameAsUrls({ twitter: "@reporter" })).toEqual([
       "https://twitter.com/reporter",
     ]);
+  });
+});
+
+describe("buildNewsMediaOrganizationJsonLd", () => {
+  it("includes @context, sameAs, and logo when provided", () => {
+    const ld = buildNewsMediaOrganizationJsonLd({
+      siteName: "Example News",
+      siteUrl: "https://example.com",
+      id: "https://example.com/#organization",
+      logoUrl: "https://example.com/logo.png",
+      sameAs: [
+        "https://www.facebook.com/theangle",
+        "https://x.com/theangle",
+        "",
+        "https://www.instagram.com/theangle",
+      ],
+    });
+    expect(ld).toEqual({
+      "@context": "https://schema.org",
+      "@type": "NewsMediaOrganization",
+      "@id": "https://example.com/#organization",
+      name: "Example News",
+      url: "https://example.com",
+      logo: { "@type": "ImageObject", url: "https://example.com/logo.png" },
+      sameAs: [
+        "https://www.facebook.com/theangle",
+        "https://x.com/theangle",
+        "https://www.instagram.com/theangle",
+      ],
+    });
+  });
+
+  it("omits sameAs and logo when not provided", () => {
+    const ld = buildNewsMediaOrganizationJsonLd({
+      siteName: "Example News",
+      siteUrl: "https://example.com",
+    });
+    expect(ld["@context"]).toBe("https://schema.org");
+    expect(ld.sameAs).toBeUndefined();
+    expect(ld.logo).toBeUndefined();
   });
 });

@@ -53,7 +53,7 @@ export function RightColumnLanding({
                         height={413}
                         unoptimized={coverData.unoptimized}
                         quality={55}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 500px"
+                        sizes="(min-width: 1024px) 500px, 1px"
                         className="object-cover object-center"
                         fill
                       />
@@ -61,7 +61,7 @@ export function RightColumnLanding({
                   </Link>
                 ) : null}
                 <Link href={`/post/${post.slug}`} className="group block">
-                  <h3 className={rightFeatureHeadline}>{post.title}</h3>
+                  <h2 className={rightFeatureHeadline}>{post.title}</h2>
                 </Link>
               </article>
             );
@@ -82,10 +82,9 @@ export function RightColumnLanding({
                   <Link
                     href={`/post/${post.slug}`}
                     className="group flex items-start justify-between gap-4"
-                    aria-label={`Read article: ${post.title}`}
                   >
                     <div>
-                      <h3 className={rightMiniHeadline}>{post.title}</h3>
+                      <h2 className={rightMiniHeadline}>{post.title}</h2>
                       <ReadTimeLabel minutes={post.readTime} variant="angle" />
                     </div>
                     {coverData ? (

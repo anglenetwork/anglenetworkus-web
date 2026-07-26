@@ -8,9 +8,10 @@ describe("NewsletterSignup", () => {
 
     expect(container.querySelector("form")).toBeNull();
     expect(screen.getByLabelText("Email address")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Sign up" }),
-    ).toHaveAttribute("type", "button");
+    expect(screen.getByRole("button", { name: "Sign up" })).toHaveAttribute(
+      "type",
+      "button",
+    );
     expect(screen.getByText("The Morning Briefing")).toBeInTheDocument();
   });
 });

@@ -38,7 +38,6 @@ export function MostReadFeed({ items }: { items: MostReadFeedItem[] }) {
               <Link
                 href={item.href}
                 className="group block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-angle-red focus-visible:outline-offset-[3px]"
-                aria-label={`Read article: ${item.title}`}
               >
                 <h3 className={mostReadHeadline}>{item.title}</h3>
                 <p className={mostReadMeta}>

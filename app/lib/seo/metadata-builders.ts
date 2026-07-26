@@ -181,9 +181,6 @@ export function buildHomepageMetadata(
   const ogImages = ogImage?.url
     ? [{ url: ogImage.url, alt: ogImage.alt }]
     : undefined;
-  const twitterCard: "summary_large_image" | "summary" = ogImages?.length
-    ? "summary_large_image"
-    : "summary";
   const pageTitle = siteName;
 
   return {
@@ -199,13 +196,13 @@ export function buildHomepageMetadata(
       url: `${siteUrl}/`,
       type: "website",
       siteName,
-      images: ogImages,
+      ...(ogImages ? { images: ogImages } : {}),
     },
     twitter: {
-      card: twitterCard,
+      card: "summary_large_image",
       title: pageTitle,
       description,
-      images: ogImages?.map((i) => i.url),
+      ...(ogImages ? { images: ogImages.map((i) => i.url) } : {}),
     },
   };
 }

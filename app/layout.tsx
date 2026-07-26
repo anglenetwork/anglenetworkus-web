@@ -50,9 +50,13 @@ export async function generateMetadata(): Promise<Metadata> {
       default: title,
     },
     description: toPlainText(description),
-    openGraph: {
-      images: ogImage ? [ogImage] : [],
-    },
+    ...(ogImage
+      ? {
+          openGraph: {
+            images: [ogImage],
+          },
+        }
+      : {}),
   });
 }
 
@@ -68,8 +72,8 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="dns-prefetch" href="https://cdn.sanity.io" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="" />
         <link rel="dns-prefetch" href="https://upload.wikimedia.org" />
         <link
           rel="alternate"
@@ -97,7 +101,7 @@ export default async function RootLayout({
           )}
         </section>
 
-        {!isStudioRoute ? <SpeedInsights /> : null}
+        {!isStudioRoute && process.env.VERCEL ? <SpeedInsights /> : null}
         {!isStudioRoute && isDraftMode ? <SanityLive /> : null}
       </body>
     </html>

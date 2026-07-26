@@ -14,8 +14,6 @@ export const editorialFeaturedQuote =
 export const editorialFeaturedStamp =
   "relative inline-block bg-news-primary pt-[0.2em] pb-[0.06em] pl-[0.64em] pr-[0.22em] text-[1.56rem] shadow-[4px_4px_0_0_rgba(255,255,255,0.18)] md:text-[1.755rem] lg:text-[5.85rem]";
 
-
-
 /** Featured opinion lead — large impact headline */
 export const editorialFeaturedHeadline = `max-w-3xl font-mono text-3xl font-bold leading-[1.12] tracking-[-0.02em] text-white md:text-4xl ${editorialOnPrimaryTitleLink}`;
 

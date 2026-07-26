@@ -84,8 +84,6 @@ export function CenterColumnLanding({
                         height={HOMEPAGE_HERO_LCP_IMAGE.height}
                         unoptimized={unoptimized}
                         quality={HOMEPAGE_HERO_LCP_IMAGE.quality}
-                        priority
-                        fetchPriority="high"
                         sizes={HOMEPAGE_HERO_LCP_IMAGE.sizes}
                         className="object-cover object-center"
                         fill
@@ -126,7 +124,7 @@ export function CenterColumnLanding({
                         height={413}
                         unoptimized={unoptimized}
                         quality={55}
-                        sizes="(max-width: 1280px) 50vw, 360px"
+                        sizes="(min-width: 1024px) 360px, 1px"
                         className="object-cover object-center"
                         fill
                       />
@@ -134,7 +132,7 @@ export function CenterColumnLanding({
                   </Link>
                 ) : null}
                 <Link href={`/post/${post.slug}`} className="group block">
-                  <h3 className={belowHeadline}>{post.title}</h3>
+                  <h2 className={belowHeadline}>{post.title}</h2>
                 </Link>
               </article>
             );

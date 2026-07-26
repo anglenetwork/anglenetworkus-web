@@ -39,7 +39,6 @@ export default function ThirdSection({ articles }: ThirdSectionProps) {
             key={article.tagSlug}
             href={article.href}
             className={sectionTrendingCellClassName()}
-            aria-label={`Read article: ${article.title}`}
           >
             <div className={trendEyebrow}>{article.tagTitle}</div>
             <h3 className={trendHeadline}>{article.title}</h3>

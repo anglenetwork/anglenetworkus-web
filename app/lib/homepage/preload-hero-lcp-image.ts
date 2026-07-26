@@ -9,7 +9,8 @@ export type PreloadHeroLcpImageOptions = {
 
 /**
  * Preload the URL the browser requests for the homepage hero.
- * Unoptimized: direct CDN URL. Optimized: `/_next/image` (matches hero Image props).
+ * Unoptimized: direct CDN URL. Optimized: `/_next/image` with matching
+ * `imageSrcSet` + `imageSizes` so mobile does not fetch the desktop `src`.
  */
 export function preloadHeroLcpImage({
   src,
@@ -30,5 +31,10 @@ export function preloadHeroLcpImage({
     priority: true,
   });
 
-  preload(imageProps.src, { as: "image", fetchPriority: "high" });
+  preload(imageProps.src, {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: imageProps.srcSet,
+    imageSizes: imageProps.sizes,
+  });
 }

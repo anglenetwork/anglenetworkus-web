@@ -138,7 +138,9 @@ function MoreInCategoryRegionMobileRow({ item }: { item: TagsGlimpseItem }) {
           className="group/more flex shrink-0 items-center gap-2 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-news-primary focus-visible:outline-offset-2"
           aria-label={`More from ${tagTitle}`}
         >
-          <span className={cn(moreInCategoryRegionMore, "max-lg:inline lg:hidden")}>
+          <span
+            className={cn(moreInCategoryRegionMore, "max-lg:inline lg:hidden")}
+          >
             More
           </span>
           <span

@@ -93,7 +93,7 @@ export function FullScreenMenuFooter({ onClose }: FullScreenMenuFooterProps) {
               Terms of Use
             </Link>
             <span className={menuCopyright}>
-              © 2026 News. All rights reserved.
+              © {new Date().getFullYear()} The Angle LLC. All rights reserved.
             </span>
           </div>
         </div>
@@ -117,7 +117,7 @@ export function FullScreenMenuFooter({ onClose }: FullScreenMenuFooterProps) {
             Terms of Use
           </Link>
           <span className={xlMenuCopyright}>
-            © 2026 News. All rights reserved.
+            © {new Date().getFullYear()} The Angle LLC. All rights reserved.
           </span>
         </div>
       </div>

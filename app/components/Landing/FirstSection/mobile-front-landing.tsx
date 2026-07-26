@@ -23,6 +23,8 @@ import { JustInStaticImage } from "./just-in-static-image";
 
 const MOBILE_BREAKING_ASPECT = "aspect-[16/10.5]";
 const MOBILE_BREAKING_SIZES = "(max-width: 1023px) 100vw, 300px";
+/** Slightly tighter than full 100vw DPR ladder for mid-fold feature cards. */
+const MOBILE_FEATURE_SIZES = "(max-width: 1023px) 92vw, 300px";
 
 interface MobileStoryPost {
   _id: string;
@@ -96,6 +98,7 @@ function MobileCoverImage({
   height,
   sizes,
   priority,
+  quality,
 }: {
   post: MobileStoryPost;
   slot: HomepageCoverSlot;
@@ -104,6 +107,7 @@ function MobileCoverImage({
   height: number;
   sizes: string;
   priority?: boolean;
+  quality?: number;
 }) {
   const coverData = getHomepageCoverImage(
     slot,
@@ -126,7 +130,7 @@ function MobileCoverImage({
         height={height}
         fill
         unoptimized={coverData.unoptimized}
-        quality={priority ? HOMEPAGE_HERO_LCP_IMAGE.quality : 55}
+        quality={quality ?? (priority ? HOMEPAGE_HERO_LCP_IMAGE.quality : 55)}
         priority={priority}
         fetchPriority={priority ? "high" : undefined}
         sizes={sizes}
@@ -175,8 +179,8 @@ function MobileHeroImage({ post }: { post: MobileMainStory }) {
         slot="heroMain"
         aspectClassName="aspect-[4/3]"
         width={HOMEPAGE_HERO_LCP_IMAGE.width}
-        height={Math.round((HOMEPAGE_HERO_LCP_IMAGE.width * 3) / 4)}
-        sizes="(max-width: 1023px) 100vw, 720px"
+        height={HOMEPAGE_HERO_LCP_IMAGE.height}
+        sizes={HOMEPAGE_HERO_LCP_IMAGE.sizes}
         priority
       />
     </div>
@@ -187,7 +191,7 @@ function MobileLeadItem({ post }: { post: MobileMainStory }) {
   return (
     <div className="flex flex-col pt-[22px] pb-6">
       <Link href={`/post/${post.slug}`} className="group flex flex-col gap-3.5">
-        <h2 className={mobileLeadHeadline}>{post.title}</h2>
+        <h1 className={mobileLeadHeadline}>{post.title}</h1>
         <MobileReadTime
           minutes={post.readTime}
           className={mobileLeadReadTime}
@@ -215,7 +219,6 @@ function MobileThumbRow({
         "group flex items-start justify-between gap-4 py-6",
         divider && "divider-dashed",
       )}
-      aria-label={`Read article: ${post.title}`}
     >
       <div className="min-w-0 flex-1">
         {label ? (
@@ -224,7 +227,7 @@ function MobileThumbRow({
             {label}
           </p>
         ) : null}
-        <h3 className={mobileItemHeadline}>{post.title}</h3>
+        <h2 className={mobileItemHeadline}>{post.title}</h2>
         <MobileReadTime minutes={post.readTime} />
       </div>
       <MobileThumbImage post={post} slot={thumbSlot} />
@@ -289,12 +292,8 @@ function MobileBreakingRow({ post }: { post: MobileJustInPost }) {
           />
         </Link>
       )}
-      <Link
-        href={`/post/${post.slug}`}
-        className="group block"
-        aria-label={`Read article: ${post.title}`}
-      >
-        <h3 className={mobileItemHeadline}>{post.title}</h3>
+      <Link href={`/post/${post.slug}`} className="group block">
+        <h2 className={mobileItemHeadline}>{post.title}</h2>
         <MobileReadTime minutes={post.readTime} />
       </Link>
     </div>
@@ -306,7 +305,6 @@ function MobileFeatureRow({ post }: { post: MobileStoryPost }) {
     <Link
       href={`/post/${post.slug}`}
       className="group divider-dashed flex flex-col py-6"
-      aria-label={`Read article: ${post.title}`}
     >
       <div className="mb-4">
         <MobileCoverImage
@@ -315,10 +313,11 @@ function MobileFeatureRow({ post }: { post: MobileStoryPost }) {
           aspectClassName={MOBILE_BREAKING_ASPECT}
           width={700}
           height={460}
-          sizes={MOBILE_BREAKING_SIZES}
+          sizes={MOBILE_FEATURE_SIZES}
+          quality={50}
         />
       </div>
-      <h3 className={mobileFeatureHeadline}>{post.title}</h3>
+      <h2 className={mobileFeatureHeadline}>{post.title}</h2>
       <MobileReadTime minutes={post.readTime} />
     </Link>
   );

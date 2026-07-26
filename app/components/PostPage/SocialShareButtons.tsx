@@ -115,7 +115,9 @@ export default function SocialShareButtons({
             >
               {action.icon}
             </span>
-            <span className="font-sans text-sm font-medium">{action.label}</span>
+            <span className="font-medium font-sans text-sm">
+              {action.label}
+            </span>
           </button>
         ))}
       </div>

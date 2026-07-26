@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { HOMEPAGE_JUST_IN_LIMIT } from "@/app/lib/homepage/first-section";
-import { justInHeadline, justInLabel } from "@/app/lib/typography/first-section";
+import {
+  justInHeadline,
+  justInLabel,
+} from "@/app/lib/typography/first-section";
 import { ReadTimeLabel } from "@/app/components/ui/read-time-label";
 import { JustInCarouselLoader } from "./just-in-carousel-loader";
 import { JustInStaticImage } from "./just-in-static-image";
@@ -68,7 +71,7 @@ export function LeftColumnLanding({ justInNews }: LeftColumnLandingProps) {
                   />
                 ) : null}
                 <Link href={`/post/${post.slug}`} className="group block">
-                  <h3 className={justInHeadline}>{post.title}</h3>
+                  <h2 className={justInHeadline}>{post.title}</h2>
                   <ReadTimeLabel minutes={post.readTime} variant="angle" />
                 </Link>
               </article>

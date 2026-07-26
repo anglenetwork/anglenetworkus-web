@@ -91,7 +91,6 @@ function FifthSectionFeaturedArticle({
           <Link
             href={article.href!}
             className="group block"
-            aria-label={`Read article: ${article.title || "Featured article"}`}
             data-article-category-slug={article.category?.slug ?? ""}
           >
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-news-secondary xl:aspect-[3/2]">
@@ -129,7 +128,6 @@ function FifthSectionFeaturedArticle({
           <Link
             href={article.href!}
             className="group block"
-            aria-label={`Read article: ${article.title || "Featured article"}`}
             data-article-category-slug={article.category?.slug ?? ""}
           >
             <figure className="relative">
