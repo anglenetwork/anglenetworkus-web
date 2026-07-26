@@ -106,8 +106,6 @@ export function ProfileEditForm({
         }),
       });
 
-      const json = (await res.json().catch(() => ({}))) as { error?: string };
-
       if (res.status === 401) {
         dispatch({
           type: "submit_error",
@@ -120,6 +118,9 @@ export function ProfileEditForm({
       }
 
       if (!res.ok) {
+        const json = (await res.json().catch(() => ({}))) as {
+          error?: string;
+        };
         dispatch({
           type: "submit_error",
           message: {

@@ -26,16 +26,20 @@ type ArticleFamilyFooter =
   | ReactNode
   | ((sidebarData: ArticleFamilySidebarData) => ReactNode);
 
+type ArticleFamilyTagProp = { name: string; slug: string };
+
+const EMPTY_TAGS: ArticleFamilyTagProp[] = [];
+
 export default async function ArticleFamilyPage({
   article,
   footer,
-  tags = [],
+  tags = EMPTY_TAGS,
 }: {
   article: ArticleFamily;
   /** Suggested tags + bottom module */
   footer?: ArticleFamilyFooter;
   /** `post` type only — rendered inside the main column via PostArticleLayout */
-  tags?: Array<{ name: string; slug: string }>;
+  tags?: ArticleFamilyTagProp[];
 }) {
   const [settings, sidebarData] = await Promise.all([
     sanityFetch({

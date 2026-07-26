@@ -173,46 +173,6 @@ const postFieldsLightweight = `
   ${imageGalleryFieldsProjection}
 `;
 
-export const homepageHeroJustInQuery = defineQuery(`
-  *[
-    ${homepageJustInPostFilter}
-  ] | order(
-    ${homepagePublishedPostOrder}
-  )[0...${HOMEPAGE_JUST_IN_LIMIT}] {
-    ${postFieldsLightweight}
-  }
-`);
-
-export const homepageHeroMainHeadlineQuery = defineQuery(`
-  *[
-    ${homepageMainHeadlinePostFilter}
-  ] | order(
-    ${homepagePublishedPostOrder}
-  )[0...1] {
-    ${postFieldsLightweight}
-  }
-`);
-
-export const homepageHeroFrontlineQuery = defineQuery(`
-  *[
-    ${homepageFrontlinePostFilter}
-  ] | order(
-    ${homepagePublishedPostOrder}
-  )[0...2] {
-    ${postFieldsLightweight}
-  }
-`);
-
-export const homepageHeroRightHeadlineQuery = defineQuery(`
-  *[
-    ${homepageRightHeadlinePostFilter}
-  ] | order(
-    ${homepagePublishedPostOrder}
-  )[0...10] {
-    ${postFieldsHeroRightRail}
-  }
-`);
-
 export const homepageHeroRelatedByCategoryQuery = defineQuery(`
   *[
     ${homepagePublishedPostFilter} &&
@@ -336,10 +296,7 @@ export const homepageFourthSectionMostReadFallbackQuery = `
 )[0...5]
 `;
 
-export {
-  articlesByCategoryEditorialQuery as postsByCategoryQuery,
-  articlesByCategoryStandardPostsLimitedQuery as postsByCategoryStandardPostsLimitedQuery,
-} from "./article-family-queries";
+export { articlesByCategoryEditorialQuery as postsByCategoryQuery } from "./article-family-queries";
 
 export const categorySlugsQuery = defineQuery(`
   *[_type == "category" && defined(slug.current)]{ "slug": slug.current, name, views }
@@ -428,16 +385,6 @@ export const authorSlugsQuery = defineQuery(`
   *[_type == "author" && defined(slug.current)][].slug.current
 `);
 
-/** Homepage second section: 1 featured + 1 secondary post per category column. */
-export const fourthSectionQuery = defineQuery(`
-  *[
-    ${homepagePublishedPostFilter} &&
-    category->slug.current == $categorySlug
-  ] | order(${homepagePublishedPostOrder}) [0...2] {
-    ${postFields}
-  }
-`);
-
 /**
  * Homepage second section bundle: 1 featured + 1 secondary per category, for
  * the 3 hardcoded second-section slugs. Returns a shape that mirrors the
@@ -474,15 +421,6 @@ export const homepageFourthSectionTechQuery = defineQuery(`
     category->slug.current == $categorySlug
   ] | order(${homepagePublishedPostOrder}) [0...6] {
     ${postFieldsLightweight}
-  }
-`);
-
-export const thirdLatestArticleQuery = defineQuery(`
-  *[
-    ${homepagePublishedPostFilter} &&
-    category->slug.current == $categorySlug
-  ] | order(${homepagePublishedPostOrder}) [2...3] {
-    ${postFields}
   }
 `);
 
@@ -532,21 +470,6 @@ export const homepageSeventhSectionBundleQuery = defineQuery(`
   }
 `);
 
-/** Homepage ThirdSection: latest editorial doc per tag (Congress, AI, White House, Markets). */
-export const homepageThirdSectionByTagQuery = defineQuery(`
-  *[
-    ${homepagePublishedEditorialFilter} &&
-    $tagSlug in tags[]->slug.current &&
-    !(_id in $excludeIds)
-  ] | order(${homepagePublishedPostOrder}) [0] {
-    _id,
-    _type,
-    "title": coalesce(title, "Untitled"),
-    "slug": slug.current,
-    readTime
-  }
-`);
-
 /**
  * Homepage third section bundle: fetches a pool of recent editorial docs that
  * match ANY of the target tags in one request. The loader performs the
@@ -564,16 +487,6 @@ export const homepageThirdSectionBundleQuery = defineQuery(`
     "slug": slug.current,
     readTime,
     "tagSlugs": tags[]->slug.current
-  }
-`);
-
-/** Homepage SixthSection: latest featured post per category (1 per column). */
-export const highlightedStoriesByCategoryQuery = defineQuery(`
-  *[
-    ${homepagePublishedPostFilter} &&
-    category->slug.current == $categorySlug
-  ] | order(${homepagePublishedPostOrder}) [0...1] {
-    ${postFieldsHighlightedStories}
   }
 `);
 

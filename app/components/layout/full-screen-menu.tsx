@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import type { NavMenuCategory } from "@/app/lib/nav/menu-columns";
 import { FullScreenMenuBody } from "./full-screen-menu-body";
@@ -21,10 +21,10 @@ export function FullScreenMenu({
 }: FullScreenMenuProps) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const onCloseRef = useRef(onClose);
-  const onFocusSearchHandledRef = useRef(onFocusSearchHandled);
-  onCloseRef.current = onClose;
-  onFocusSearchHandledRef.current = onFocusSearchHandled;
+
+  const onFocusHandled = useEffectEvent(() => {
+    onFocusSearchHandled?.();
+  });
 
   useLayoutEffect(() => {
     const sw = window.innerWidth - document.documentElement.clientWidth;
@@ -39,19 +39,19 @@ export function FullScreenMenu({
 
   useEffect(() => {
     const handleEscKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onCloseRef.current();
+      if (event.key === "Escape") onClose();
     };
 
     document.addEventListener("keydown", handleEscKey);
     return () => document.removeEventListener("keydown", handleEscKey);
-  }, []);
+  }, [onClose]);
 
   useEffect(() => {
     if (!focusSearchOnOpen) return;
 
     const frameId = requestAnimationFrame(() => {
       searchInputRef.current?.focus();
-      onFocusSearchHandledRef.current?.();
+      onFocusHandled();
     });
 
     return () => cancelAnimationFrame(frameId);

@@ -28,15 +28,11 @@ export function HeaderClient({
   const headerRef = useRef<HTMLElement | null>(null);
   const lastHeightRef = useRef(0);
   const pathname = usePathname();
-  const previousPathnameRef = useRef(pathname);
 
-  if (previousPathnameRef.current !== pathname) {
-    previousPathnameRef.current = pathname;
-    if (isMenuOpen) {
-      setIsMenuOpen(false);
-      setFocusSearchOnOpen(false);
-    }
-  }
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setFocusSearchOnOpen(false);
+  }, [pathname]);
 
   const measureHeaderHeight = useCallback(() => {
     if (!headerRef.current) return;
@@ -49,33 +45,31 @@ export function HeaderClient({
     );
   }, []);
 
-  const measureHeaderHeightRef = useRef(measureHeaderHeight);
-  measureHeaderHeightRef.current = measureHeaderHeight;
-
   useEffect(() => {
     if (!isMenuOpen || !headerRef.current) return;
 
-    const measure = () => measureHeaderHeightRef.current();
-    measure();
-    const ro = new ResizeObserver(measure);
+    measureHeaderHeight();
+    const ro = new ResizeObserver(measureHeaderHeight);
     ro.observe(headerRef.current);
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", measureHeaderHeight);
     return () => {
       ro.disconnect();
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", measureHeaderHeight);
     };
-  }, [isMenuOpen]);
+  }, [isMenuOpen, measureHeaderHeight]);
 
-  const closeMenu = () => {
+  const closeMenu = useCallback(() => {
     setIsMenuOpen(false);
     setFocusSearchOnOpen(false);
-  };
+  }, []);
+
+  const handleFocusSearchHandled = useCallback(() => {
+    setFocusSearchOnOpen(false);
+  }, []);
 
   const handleMenuToggle = () => {
-    setIsMenuOpen((open) => {
-      if (!open) setFocusSearchOnOpen(false);
-      return !open;
-    });
+    if (!isMenuOpen) setFocusSearchOnOpen(false);
+    setIsMenuOpen(!isMenuOpen);
   };
 
   const handleSearchMenuOpen = () => {
@@ -110,7 +104,7 @@ export function HeaderClient({
           menuCategories={resolvedMenuCategories}
           onClose={closeMenu}
           focusSearchOnOpen={focusSearchOnOpen}
-          onFocusSearchHandled={() => setFocusSearchOnOpen(false)}
+          onFocusSearchHandled={handleFocusSearchHandled}
         />
       ) : null}
     </>

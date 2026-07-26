@@ -393,18 +393,6 @@ const articlesByCategoryStandardPostsQuery = defineQuery(`
   }
 `);
 
-/** Same filter/order as `articlesByCategoryStandardPostsQuery`, capped for homepage Fifth Section. */
-export const articlesByCategoryStandardPostsLimitedQuery = defineQuery(`
-  *[
-    _type == "${GROQ_POST}" &&
-    category->slug.current == $categorySlug &&
-    ${ARTICLE_FAMILY_PUBLISHED} &&
-    defined(slug.current)
-  ] | order(coalesce(publishedAt, _updatedAt) desc, _updatedAt desc) [0...$limit] {
-    ${articleFamilyListFragment}
-  }
-`);
-
 /** Tag listing: post + analysis only */
 export const articlesByTagEditorialQuery = defineQuery(`
   *[

@@ -111,24 +111,6 @@ function applyCoverEnrichment(
   return enriched;
 }
 
-export async function enrichCoverMediaField(
-  cover: EditorialImageInput | null | undefined,
-): Promise<EditorialImageInput | null | undefined> {
-  if (!cover || typeof cover !== "object") return cover;
-
-  const externalUrl = cover.externalUrl?.trim();
-  if (!externalUrl) return cover;
-
-  const canonical = await canonicalizeUnsplashUrl(externalUrl);
-  if (canonical === externalUrl) return cover;
-
-  return {
-    ...cover,
-    externalUrl: canonical,
-    source: "external",
-  };
-}
-
 /** Walk homepage payloads and canonicalize non-CDN Unsplash cover URLs. */
 export async function enrichCoverMediaInTree(value: unknown): Promise<unknown> {
   const urls = new Set<string>();

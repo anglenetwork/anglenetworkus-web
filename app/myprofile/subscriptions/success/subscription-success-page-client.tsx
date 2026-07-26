@@ -28,6 +28,7 @@ function SubscriptionSuccessPageContent() {
   const [pollAttempts, setPollAttempts] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const pollingActiveRef = useRef(true);
+  const pollAttemptsRef = useRef(0);
 
   const loadSubscription = useCallback(async () => {
     const status = await fetchSubscriptionStatus();
@@ -47,11 +48,13 @@ function SubscriptionSuccessPageContent() {
       return;
     }
 
+    let cancelled = false;
     pollingActiveRef.current = true;
 
     (async () => {
       try {
         const currentTier = await loadSubscription();
+        if (cancelled) return;
         setTier(currentTier);
         setLoading(false);
 
@@ -59,6 +62,7 @@ function SubscriptionSuccessPageContent() {
           pollingActiveRef.current = false;
         }
       } catch (e: unknown) {
+        if (cancelled) return;
         const msg =
           (e as Error)?.message ?? "Failed to load subscription data.";
         setError(msg);
@@ -66,10 +70,11 @@ function SubscriptionSuccessPageContent() {
         pollingActiveRef.current = false;
       }
     })();
-  }, [authReady, sessionId, loadSubscription]);
 
-  const loadSubscriptionRef = useRef(loadSubscription);
-  loadSubscriptionRef.current = loadSubscription;
+    return () => {
+      cancelled = true;
+    };
+  }, [authReady, sessionId, loadSubscription]);
 
   useEffect(() => {
     if (!authReady || tier !== "free" || !pollingActiveRef.current) {
@@ -82,23 +87,22 @@ function SubscriptionSuccessPageContent() {
       }
 
       try {
-        const currentTier = await loadSubscriptionRef.current();
+        const currentTier = await loadSubscription();
         setTier(currentTier);
 
-        setPollAttempts((prev) => {
-          const next = prev + 1;
-          if (currentTier !== "free" || next >= MAX_POLL_ATTEMPTS) {
-            pollingActiveRef.current = false;
-          }
-          return next;
-        });
+        const next = pollAttemptsRef.current + 1;
+        pollAttemptsRef.current = next;
+        if (currentTier !== "free" || next >= MAX_POLL_ATTEMPTS) {
+          pollingActiveRef.current = false;
+        }
+        setPollAttempts(next);
       } catch (e: unknown) {
         console.error("Polling error:", e);
       }
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [authReady, tier]);
+  }, [authReady, tier, loadSubscription]);
 
   if (!sessionId) {
     return (

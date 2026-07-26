@@ -8,10 +8,6 @@ export const leadHeadlineTitle = `mx-auto max-w-[900px] text-center font-display
 export const justInLabel =
   "font-sans text-xs font-bold uppercase tracking-[0.12em] leading-none text-angle-ink";
 
-/** Category tag above a Just In / right rail headline (e.g. "WORLD"). */
-export const justInCategoryLabel =
-  "mb-2 block font-sans text-[11px] font-bold uppercase tracking-[0.08em] leading-none text-angle-ink";
-
 /** Just In list-item headlines (uniform size for every row, including the lead). */
 export const justInHeadline = `font-display text-[17px] font-semibold leading-[1.32] tracking-[-0.2px] text-angle-ink ${angleTitleHover}`;
 

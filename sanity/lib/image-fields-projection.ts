@@ -20,6 +20,7 @@ export const coverFieldsProjection = `
 
 export const imageGalleryFieldsProjection = `
   "imageGallery": imageGallery[]{
+    _key,
     ${imageFieldsProjection}
   }
 `;

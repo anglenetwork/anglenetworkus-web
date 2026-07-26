@@ -25,7 +25,3 @@ export const moreInCategoryRegionLabel =
 /** More in [Category] — region "More" link */
 export const moreInCategoryRegionMore =
   "font-semibold font-sans text-[13px] text-news-muted transition-colors group-hover/more:text-news-text";
-
-/** More in [Category] — region photo credit */
-export const moreInCategoryCredit =
-  "mt-2.5 font-sans text-[10.5px] text-news-muted tracking-wide";

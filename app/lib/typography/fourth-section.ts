@@ -1,10 +1,3 @@
-import { homepageArticleTitleLink } from "./homepage-article-links";
-import {
-  categoryExclusiveBadge,
-  categoryFeaturedTitle,
-  categorySecondaryRowTitle,
-} from "./second-section";
-
 /** Homepage Tech module — hover: headline fades to ink-soft. */
 const angleTitleHover = "transition-colors group-hover:text-angle-inkSoft";
 
@@ -31,26 +24,3 @@ export const mostReadHeadline = `font-display text-[17px] font-semibold leading-
 /** Most Read item read time — responsive dark/light panel. */
 export const mostReadMeta =
   "mt-2.5 font-mono text-[11px] text-angle-bg/55 max-[1100px]:text-angle-inkSoft";
-
-/** Most Read item headline — dark panel (desktop). */
-export const mostReadHeadlineDark = mostReadHeadline;
-
-/** Most Read item headline — light panel (tablet/mobile). */
-export const mostReadHeadlineLight = mostReadHeadline;
-
-/** Most Read item read time — dark panel. */
-export const mostReadMetaDark = mostReadMeta;
-
-/** Most Read item read time — light panel. */
-export const mostReadMetaLight = mostReadMeta;
-
-/** @deprecated Legacy FourthSection tokens — kept for featured-story-column. */
-export const techSecondaryTitle = categorySecondaryRowTitle.news;
-export const techExclusiveBadge = categoryExclusiveBadge;
-
-/** FourthSection — Most Read feed “See all” link */
-export const mostReadFeedSeeAllLink =
-  "font-bold font-sans text-base text-news-text leading-none tracking-normal";
-
-/** @deprecated Use mostReadHeadlineDark / mostReadHeadlineLight instead. */
-export const mostReadFeedHeadline = `font-semibold font-display text-lg text-news-text leading-snug tracking-normal md:text-base ${homepageArticleTitleLink}`;

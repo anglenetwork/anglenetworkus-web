@@ -45,7 +45,7 @@ export function SignInGalleryPanel({
               {currentItem.slug && (
                 <Link
                   href={`/post/${currentItem.slug}`}
-                  className="inline-block font-medium font-sans text-base text-white underline-offset-4 transition-all hover:underline"
+                  className="inline-block font-medium font-sans text-base text-white underline-offset-4 transition-colors hover:underline"
                 >
                   Read Article
                 </Link>

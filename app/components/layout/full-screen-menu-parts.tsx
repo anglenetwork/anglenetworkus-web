@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { ChevronDown, UserRound, X } from "lucide-react";
-import { useEffect, useMemo, useReducer } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { useEffect, useReducer } from "react";
+import { subscribeBrowserAuth } from "@/app/lib/auth/browser-auth";
 import { cn } from "@/lib/utils";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import type { NavMenuCategory } from "@/app/lib/nav/menu-columns";
@@ -24,7 +24,7 @@ import {
   AccordionItem,
 } from "@/components/ui/accordion";
 
-export function MenuCloseButton({ onClose }: { onClose: () => void }) {
+function MenuCloseButton({ onClose }: { onClose: () => void }) {
   return (
     <button
       type="button"
@@ -160,6 +160,13 @@ export function MenuCategorySectionXl({
   );
 }
 
+const MENU_ACTION_LINKS = [
+  { href: "/opinion", label: "Opinion" },
+  { href: "/analysis", label: "Analysis" },
+  { href: "/company/advertise-with-us", label: "Partner with us" },
+  { href: "/company/contact", label: "Contact" },
+] as const;
+
 export function MenuActionLinks({
   onClose,
   className,
@@ -169,17 +176,10 @@ export function MenuActionLinks({
   className?: string;
   variant?: "default" | "xl" | "stacked";
 }) {
-  const links = [
-    { href: "/opinion", label: "Opinion" },
-    { href: "/analysis", label: "Analysis" },
-    { href: "/company/advertise-with-us", label: "Partner with us" },
-    { href: "/company/contact", label: "Contact" },
-  ] as const;
-
   if (variant === "stacked") {
     return (
       <div className={cn("flex flex-col", className)}>
-        {links.map((link) => (
+        {MENU_ACTION_LINKS.map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -198,7 +198,7 @@ export function MenuActionLinks({
 
   return (
     <div className={cn("flex flex-wrap", gapClass, className)}>
-      {links.map((link) => (
+      {MENU_ACTION_LINKS.map((link) => (
         <Link
           key={link.href}
           href={link.href}
@@ -287,29 +287,13 @@ function MenuFooterAuthLink({
 }
 
 export function MenuStackedFooterLinks({ onClose }: { onClose: () => void }) {
-  const supabase = useMemo(() => createClient(), []);
   const [state, dispatch] = useReducer(menuAuthReducer, initialMenuAuthState);
 
   useEffect(() => {
-    let mounted = true;
-
-    void supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!mounted) return;
-      dispatch({ type: "resolved", user: session?.user ?? null });
+    return subscribeBrowserAuth((user) => {
+      dispatch({ type: "resolved", user });
     });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!mounted || event === "INITIAL_SESSION") return;
-      dispatch({ type: "auth_change", user: session?.user ?? null });
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
-  }, [supabase]);
+  }, []);
 
   return (
     <div className="flex flex-col">

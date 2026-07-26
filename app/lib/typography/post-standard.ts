@@ -64,10 +64,6 @@ export const postSidebarRankedTitle = `font-display text-[15px] font-semibold le
 /** Sidebar — thumbnail list item title (News for You) */
 export const postSidebarThumbTitle = `font-display text-[15px] font-semibold leading-[1.32] text-news-text ${articleTitleLink}`;
 
-/** Sidebar — read time label */
-export const postSidebarReadTime =
-  "font-sans text-xs font-medium text-news-muted";
-
 /** Sidebar — rank number (01, 02, ...) */
 export const postSidebarRankNumber =
   "font-display text-[28px] font-bold leading-none text-news-primary";

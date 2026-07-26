@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { createClient } from "@/lib/supabase/client";
+import { requestMagicLink } from "@/app/lib/auth/browser-auth";
 import {
   profileButtonPrimary,
   profileFormMessageError,
@@ -20,8 +19,6 @@ export function SignInForm() {
     type: "success" | "error";
     text: string;
   } | null>(null);
-  const router = useRouter();
-  const supabase = createClient();
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,22 +26,20 @@ export function SignInForm() {
     setMessage(null);
 
     try {
-      const { error } = await supabase.auth.signInWithOtp({
+      const { error } = await requestMagicLink({
         email,
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/myprofile`,
-        },
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=/myprofile`,
       });
 
       if (error) {
-        setMessage({ type: "error", text: error.message });
+        setMessage({ type: "error", text: error });
       } else {
         setMessage({
           type: "success",
           text: "Check your email for the sign-in link!",
         });
       }
-    } catch (error) {
+    } catch {
       setMessage({
         type: "error",
         text: "An unexpected error occurred. Please try again.",

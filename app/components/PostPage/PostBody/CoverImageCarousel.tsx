@@ -56,7 +56,7 @@ export default function CoverImageCarousel({
 
           return (
             <ImageRenderer
-              key={`${image.src}-${idx}`}
+              key={image.key}
               src={image.src}
               alt={image.alt}
               width={1200}
@@ -78,7 +78,7 @@ export default function CoverImageCarousel({
           <div className="absolute right-4 bottom-4 z-20 flex gap-1.5">
             {allImages.map((image, idx) => (
               <button
-                key={`${image.src}-indicator-${idx}`}
+                key={`${image.key}-indicator`}
                 type="button"
                 onClick={() => setCurrentIndex(idx)}
                 className={`h-1.5 rounded-full transition-all ${

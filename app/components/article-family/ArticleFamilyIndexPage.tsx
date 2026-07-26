@@ -27,11 +27,10 @@ import {
   NewsCardRowSection,
   type NewsCardRowItem,
 } from "@/app/components/ui/news-card-row-section";
+import { articleFamilyIndexPageSize } from "./article-family-index-constants";
 
 const analysisLeadOverlayClassName =
   "absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/65 to-transparent px-4 pt-16 pb-5 md:px-6 md:pt-20 md:pb-6";
-
-const PAGE_SIZE = 10;
 
 type ArticleFamilyIndexVariant = "analysis" | "editorial-list";
 
@@ -339,10 +338,11 @@ export default function ArticleFamilyIndexPage({
   variant,
   editorialList,
 }: ArticleFamilyIndexPageProps) {
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(total / articleFamilyIndexPageSize));
   const safePage = Math.min(Math.max(1, page), totalPages);
-  const startItem = total === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
-  const endItem = Math.min(safePage * PAGE_SIZE, total);
+  const startItem =
+    total === 0 ? 0 : (safePage - 1) * articleFamilyIndexPageSize + 1;
+  const endItem = Math.min(safePage * articleFamilyIndexPageSize, total);
 
   if (!variant) {
     return (
@@ -456,5 +456,3 @@ export default function ArticleFamilyIndexPage({
     </SitePageWidth>
   );
 }
-
-export { PAGE_SIZE as articleFamilyIndexPageSize };

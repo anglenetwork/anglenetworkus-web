@@ -9,9 +9,9 @@ import React, {
   useState,
 } from "react";
 import {
-  getSupabaseBrowserClient,
-  resetSupabaseBrowserClient,
-} from "@/lib/supabase/client";
+  type BrowserAuthUser,
+  subscribeBrowserAuth,
+} from "@/app/lib/auth/browser-auth";
 
 type AuthCtx = {
   userId: string | null;
@@ -19,15 +19,6 @@ type AuthCtx = {
 };
 
 const Ctx = createContext<AuthCtx>({ userId: null, ready: false });
-
-function withTimeout<T>(p: Promise<T>, ms: number, label: string): Promise<T> {
-  return Promise.race([
-    p,
-    new Promise<T>((_, rej) =>
-      setTimeout(() => rej(new Error(`${label} timed out`)), ms),
-    ),
-  ]);
-}
 
 export function SupabaseAuthProvider({
   children,
@@ -46,48 +37,11 @@ export function SupabaseAuthProvider({
   }, []);
 
   useEffect(() => {
-    const supabase = getSupabaseBrowserClient();
-
-    // 1) Subscribe FIRST (so we don't miss events)
-    const { data: sub } = supabase.auth.onAuthStateChange((_evt, session) => {
+    return subscribeBrowserAuth((user: BrowserAuthUser | null) => {
       if (!mounted.current) return;
-      setUserId(session?.user?.id ?? null);
+      setUserId(user?.id ?? null);
       setReady(true);
     });
-
-    // 2) Initial read (but hard-timeout; if auth is locked, we recover)
-    (async () => {
-      try {
-        const { data } = await withTimeout(
-          supabase.auth.getSession(),
-          3000,
-          "auth.getSession",
-        );
-        if (!mounted.current) return;
-        setUserId(data.session?.user?.id ?? null);
-        setReady(true);
-      } catch (e) {
-        // Silently recover from timeout (common in dev/HMR scenarios)
-        // Recover from locked state (dev/HMR)
-        resetSupabaseBrowserClient();
-        const fresh = getSupabaseBrowserClient();
-        try {
-          const { data } = await fresh.auth.getSession();
-          if (!mounted.current) return;
-          setUserId(data.session?.user?.id ?? null);
-          setReady(true);
-        } catch (retryError) {
-          // If retry also fails, just set ready to true to unblock UI
-          if (!mounted.current) return;
-          setReady(true);
-        }
-      }
-    })();
-
-    return () => {
-      sub.subscription.unsubscribe();
-      void supabase.auth.dispose();
-    };
   }, []);
 
   const value = useMemo(() => ({ userId, ready }), [userId, ready]);

@@ -131,10 +131,7 @@ export function FifthSectionListColumn({
       >
         <div className="flex flex-col divide-y divide-dotted divide-white/30">
           {validArticles.map((article, index) => (
-            <div
-              key={article._id ?? index}
-              className="py-4 first:pt-0 last:pb-0"
-            >
+            <div key={article._id} className="py-4 first:pt-0 last:pb-0">
               <SmallArticleRow
                 article={article}
                 variant="dark"
@@ -160,7 +157,7 @@ export function FifthSectionListColumn({
       <div>
         {validArticles.map((article, index) => (
           <SmallArticleRow
-            key={article._id ?? index}
+            key={article._id}
             article={article}
             variant="news"
             isFirst={index === 0}

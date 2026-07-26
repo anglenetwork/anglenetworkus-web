@@ -10,31 +10,15 @@ import {
 } from "@/app/lib/analytics/article-view-dedupe";
 
 function sendView(articleId: string, articleType: ArticleFamilyDocType) {
-  const payload = JSON.stringify({ articleId, articleType });
-  const url = "/api/article-view";
-
-  if (typeof navigator !== "undefined" && navigator.sendBeacon) {
-    const blob = new Blob([payload], { type: "application/json" });
-    if (navigator.sendBeacon(url, blob)) {
-      markArticleViewRecorded(articleId);
-      return;
-    }
+  if (typeof navigator === "undefined" || !navigator.sendBeacon) {
+    return;
   }
 
-  void fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: payload,
-    keepalive: true,
-  })
-    .then((res) => {
-      if (res.ok) {
-        markArticleViewRecorded(articleId);
-      }
-    })
-    .catch(() => {
-      /* non-blocking */
-    });
+  const payload = JSON.stringify({ articleId, articleType });
+  const blob = new Blob([payload], { type: "application/json" });
+  if (navigator.sendBeacon("/api/article-view", blob)) {
+    markArticleViewRecorded(articleId);
+  }
 }
 
 export default function ArticleViewTracker({

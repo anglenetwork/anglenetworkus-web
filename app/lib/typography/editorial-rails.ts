@@ -27,10 +27,6 @@ export const editorialFeaturedExcerpt =
 export const editorialFeaturedByline =
   "font-mono text-xs tracking-[0.02em] text-white/90";
 
-/** Compact rail card — category kicker */
-export const editorialRailKicker =
-  "font-sans text-xs font-semibold uppercase tracking-wide text-white";
-
 /** Compact rail card — title */
 export const editorialRailTitle = `font-mono text-base font-semibold leading-snug tracking-normal text-white ${editorialOnPrimaryTitleLink}`;
 
