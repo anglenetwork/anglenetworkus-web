@@ -2,7 +2,11 @@
 
 import { useEffect, useReducer } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import {
+  requestGoogleOAuth,
+  requestMagicLink,
+  subscribeBrowserAuth,
+} from "@/app/lib/auth/browser-auth";
 import type { SignInGalleryItem } from "@/app/lib/sign-in-gallery";
 import { SignInFormPanel } from "./sign-in-form-panel";
 import { SignInGalleryPanel } from "./sign-in-gallery-panel";
@@ -20,19 +24,14 @@ export default function SignInPageClient({
   const galleryItems = initialGalleryItems;
   const [state, dispatch] = useReducer(signInReducer, initialSignInState);
   const { push } = useRouter();
-  const supabase = createClient();
 
   useEffect(() => {
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) {
+    return subscribeBrowserAuth((user) => {
+      if (user) {
         push("/myprofile");
       }
     });
-
-    return () => subscription.unsubscribe();
-  }, [supabase.auth, push]);
+  }, [push]);
 
   useEffect(() => {
     if (galleryItems.length === 0) return;
@@ -63,15 +62,13 @@ export default function SignInPageClient({
     dispatch({ type: "submit_start" });
 
     try {
-      const { error } = await supabase.auth.signInWithOtp({
+      const { error } = await requestMagicLink({
         email: state.email,
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/myprofile/profile-details&post_login=1`,
-        },
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=/myprofile/profile-details&post_login=1`,
       });
 
       if (error) {
-        dispatch({ type: "submit_error", message: error.message });
+        dispatch({ type: "submit_error", message: error });
       } else {
         dispatch({ type: "submit_success" });
       }
@@ -86,17 +83,20 @@ export default function SignInPageClient({
   const handleGoogleSignIn = async () => {
     dispatch({ type: "google_start" });
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=/myprofile/profile-details&post_login=1`,
-        },
+      const { error, url } = await requestGoogleOAuth({
+        redirectTo: `${window.location.origin}/auth/callback?next=/myprofile/profile-details&post_login=1`,
       });
 
-      if (error) {
+      if (error || !url) {
         console.error("Error initiating Google OAuth:", error);
-        dispatch({ type: "google_error", message: error.message });
+        dispatch({
+          type: "google_error",
+          message: error ?? "Unable to start Google sign-in.",
+        });
+        return;
       }
+
+      window.location.assign(url);
     } catch (error) {
       console.error("Unexpected error with Google OAuth:", error);
       dispatch({

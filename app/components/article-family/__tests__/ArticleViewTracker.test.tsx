@@ -17,11 +17,10 @@ describe("ArticleViewTracker", () => {
   );
 
   beforeEach(() => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
-    // Force fetch path (sendBeacon would skip fetch mock)
+    vi.stubGlobal("fetch", vi.fn());
     navigator.sendBeacon = vi
       .fn()
-      .mockReturnValue(false) as typeof navigator.sendBeacon;
+      .mockReturnValue(true) as typeof navigator.sendBeacon;
     localStorage.clear();
   });
 
@@ -43,6 +42,7 @@ describe("ArticleViewTracker", () => {
       get: () => true,
     });
     render(<ArticleViewTracker articleId="a1" articleType="post" />);
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -55,10 +55,11 @@ describe("ArticleViewTracker", () => {
 
     render(<ArticleViewTracker articleId="a1" articleType="post" />);
 
+    expect(navigator.sendBeacon).not.toHaveBeenCalled();
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("sends a request when outside the dedupe window", async () => {
+  it("sends a beacon when outside the dedupe window", async () => {
     Object.defineProperty(Navigator.prototype, "webdriver", {
       configurable: true,
       get: () => false,
@@ -72,14 +73,38 @@ describe("ArticleViewTracker", () => {
       render(<ArticleViewTracker articleId="a1" articleType="post" />);
     });
 
-    expect(fetch).toHaveBeenCalledWith(
+    expect(navigator.sendBeacon).toHaveBeenCalledWith(
       "/api/article-view",
-      expect.objectContaining({
-        method: "POST",
-        body: JSON.stringify({ articleId: "a1", articleType: "post" }),
-        keepalive: true,
-      }),
+      expect.any(Blob),
     );
+    const blob = vi.mocked(navigator.sendBeacon).mock.calls[0][1] as Blob;
+    expect(blob.type).toBe("application/json");
+    expect(blob.size).toBe(
+      new Blob(
+        [JSON.stringify({ articleId: "a1", articleType: "post" })],
+        { type: "application/json" },
+      ).size,
+    );
+    expect(fetch).not.toHaveBeenCalled();
+    expect(localStorage.getItem("article-viewed:a1")).toBeTruthy();
+  });
+
+  it("does not mark the view when the browser rejects the beacon", async () => {
+    Object.defineProperty(Navigator.prototype, "webdriver", {
+      configurable: true,
+      get: () => false,
+    });
+    navigator.sendBeacon = vi
+      .fn()
+      .mockReturnValue(false) as typeof navigator.sendBeacon;
+
+    await act(async () => {
+      render(<ArticleViewTracker articleId="reject-me" articleType="post" />);
+    });
+
+    expect(navigator.sendBeacon).toHaveBeenCalled();
+    expect(localStorage.getItem("article-viewed:reject-me")).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("uses localStorage key article-viewed:${articleId}", async () => {

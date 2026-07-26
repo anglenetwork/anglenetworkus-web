@@ -5,9 +5,8 @@ import {
   latestEditorialIndexCountQuery,
 } from "@/sanity/lib/article-family-queries";
 import { normalizeArticleFamilyCard } from "@/app/lib/article-family/normalize";
-import ArticleFamilyIndexPage, {
-  articleFamilyIndexPageSize,
-} from "@/app/components/article-family/ArticleFamilyIndexPage";
+import ArticleFamilyIndexPage from "@/app/components/article-family/ArticleFamilyIndexPage";
+import { articleFamilyIndexPageSize } from "@/app/components/article-family/article-family-index-constants";
 import * as demo from "@/sanity/lib/demo";
 import { getCachedSettings } from "@/app/lib/cached-settings";
 import {

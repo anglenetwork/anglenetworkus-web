@@ -1,5 +1,5 @@
 import { SitePageWidth } from "@/app/components/layout/site-page-width";
-import { formatSectionDate } from "@/app/lib/format-section-date";
+import { SectionDate } from "@/app/components/ui/section-date";
 import { tagPageDateMeta, tagPageTitle } from "@/app/lib/typography/tag-page";
 
 interface TagPageHeaderProps {
@@ -17,7 +17,7 @@ export function TagPageHeader({ tagTitle }: TagPageHeaderProps) {
           />
           <h1 className={tagPageTitle}>{tagTitle}</h1>
         </div>
-        <p className={tagPageDateMeta}>{formatSectionDate(new Date())}</p>
+        <SectionDate className={tagPageDateMeta} />
       </SitePageWidth>
     </header>
   );

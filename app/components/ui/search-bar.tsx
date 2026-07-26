@@ -91,7 +91,7 @@ export function SearchBar({
         name="search"
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="h-12 w-full rounded-lg border border-border bg-news-background pr-16 pl-6 font-sans text-base text-foreground transition-all placeholder:text-news-muted focus:border-foreground focus:outline-none"
+        className="h-12 w-full rounded-lg border border-border bg-news-background pr-16 pl-6 font-sans text-base text-foreground transition-colors placeholder:text-news-muted focus:border-foreground focus:outline-none"
       />
       <button
         type="submit"

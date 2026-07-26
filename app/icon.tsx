@@ -11,9 +11,11 @@ const IBM_PLEX_SANS_BOLD_URL =
   "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDDV5zAA.ttf";
 
 export default async function Icon() {
-  const ibmPlexSansBold = await fetch(IBM_PLEX_SANS_BOLD_URL).then((res) =>
-    res.arrayBuffer(),
-  );
+  const res = await fetch(IBM_PLEX_SANS_BOLD_URL);
+  if (!res.ok) {
+    throw new Error(`Failed to load icon font: ${res.status}`);
+  }
+  const ibmPlexSansBold = await res.arrayBuffer();
 
   return new ImageResponse(
     <div

@@ -2,6 +2,8 @@ import type { ArticleSidebarPost } from "@/app/lib/article-family/types";
 import type { ImageMetaInput } from "@/sanity/lib/utils";
 
 export interface ArticleImageSource extends ImageMetaInput {
+  /** Sanity array item key when sourced from imageGallery. */
+  _key?: string | null;
   source?: "asset" | "external";
   externalUrl?: string | null;
   image?: unknown;
@@ -10,6 +12,8 @@ export interface ArticleImageSource extends ImageMetaInput {
 }
 
 export interface ResolvedArticleImage {
+  /** Stable identity for list keys (Sanity `_key`, else `src`). */
+  key: string;
   src: string;
   alt: string;
   unoptimized: boolean;

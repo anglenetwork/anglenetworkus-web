@@ -104,8 +104,6 @@ export function NewsletterToggles() {
         body: JSON.stringify({ newsletterKey, enabled }),
       });
 
-      const json = (await res.json().catch(() => ({}))) as any;
-
       if (res.status === 401) {
         // revert if unauth
         setPreferences((prev) => ({ ...prev, [newsletterKey]: !enabled }));
@@ -113,6 +111,9 @@ export function NewsletterToggles() {
       }
 
       if (!res.ok) {
+        const json = (await res.json().catch(() => ({}))) as {
+          error?: string;
+        };
         console.error(
           "Error updating preference:",
           json?.error || res.statusText,

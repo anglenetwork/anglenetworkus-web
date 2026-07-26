@@ -4,10 +4,6 @@ import { homepageArticleTitleLink } from "./homepage-article-links";
 /** Homepage "More Sections" — hover: headline fades to ink-soft. */
 const angleTitleHover = "transition-colors group-hover:text-angle-inkSoft";
 
-/** "More Sections" section heading with horizontal rule. */
-export const moreSectionsHeading =
-  "font-sans text-[22px] font-bold tracking-[-0.3px] text-angle-ink";
-
 /** Category column label (e.g. TECH) with red dot prefix. */
 export const secCategoryLabel =
   "mb-[22px] flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.12em] text-angle-ink before:size-[7px] before:shrink-0 before:rounded-full before:bg-angle-red before:content-['']";
@@ -35,10 +31,6 @@ export const categorySecondaryRowTitle = {
   news: `font-semibold font-display text-base text-news-text leading-snug tracking-normal  ${homepageArticleTitleLink}`,
   dark: `font-semibold font-display text-base leading-snug tracking-normal text-white ${articleTitleLink}`,
 } as const;
-
-/** SecondSection — EXCLUSIVE badge (when applicable) */
-export const categoryExclusiveBadge =
-  "inline-block bg-news-primary px-1.5 py-0.5 font-bold font-sans text-[10px] text-white uppercase tracking-wide";
 
 /** Category hero — dek/excerpt beneath the featured headline */
 export const categoryFeaturedDek =

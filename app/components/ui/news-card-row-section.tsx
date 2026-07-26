@@ -48,7 +48,7 @@ type NewsCardRowVariant = "news" | "dark";
  * />
  * ```
  */
-export function NewsCardRowCard({
+function NewsCardRowCard({
   item,
   variant = "news",
   showReadTime = true,

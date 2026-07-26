@@ -30,7 +30,13 @@ function buildArticleImageData(
 
   if (!resolved) return null;
 
+  const sanityKey =
+    typeof input?._key === "string" && input._key.trim().length > 0
+      ? input._key.trim()
+      : null;
+
   return {
+    key: sanityKey ?? resolved.src,
     src: resolved.src,
     alt: resolved.alt,
     unoptimized: resolved.unoptimized,

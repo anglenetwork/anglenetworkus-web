@@ -98,7 +98,7 @@ export function SignInFormPanel({
             </form>
           </div>
         ) : (
-          <div className="fade-in animate-in space-y-4 duration-500">
+          <div className="fade-in animate-in space-y-4 [animation-duration:500ms]">
             <div className="rounded-lg border border-green-200 bg-green-50 p-6">
               <h2 className="mb-2 font-sans font-semibold text-green-900 text-lg">
                 Check your email

@@ -75,40 +75,42 @@ export function LazyBackgroundVideo({
     if (reduceMotion || videoFailed) return;
 
     let cancelled = false;
+    let io: IntersectionObserver | null = null;
+    let cancelIdle: (() => void) | null = null;
+
     const attach = () => {
       if (!cancelled) setAttachedSrc(videoSrc);
     };
 
     if (loadStrategy === "idle") {
-      return scheduleIdle(attach);
-    }
-
-    const cleanups: Array<() => void> = [];
-
-    if (loadStrategy === "viewport" || loadStrategy === "viewport-or-idle") {
+      cancelIdle = scheduleIdle(attach);
+    } else if (
+      loadStrategy === "viewport" ||
+      loadStrategy === "viewport-or-idle"
+    ) {
       const el = containerRef.current;
       if (el) {
-        const io = new IntersectionObserver(
+        io = new IntersectionObserver(
           (entries) => {
             if (entries.some((e) => e.isIntersecting)) {
               attach();
-              io.disconnect();
+              io?.disconnect();
             }
           },
           { rootMargin: "200px" },
         );
         io.observe(el);
-        cleanups.push(() => io.disconnect());
       }
 
       if (loadStrategy === "viewport-or-idle") {
-        cleanups.push(scheduleIdle(attach));
+        cancelIdle = scheduleIdle(attach);
       }
     }
 
     return () => {
       cancelled = true;
-      for (const fn of cleanups) fn();
+      io?.disconnect();
+      cancelIdle?.();
     };
   }, [loadStrategy, reduceMotion, videoFailed, videoSrc]);
 

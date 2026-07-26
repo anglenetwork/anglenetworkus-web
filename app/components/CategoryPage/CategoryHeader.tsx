@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SitePageWidth } from "@/app/components/layout/site-page-width";
-import { formatSectionDate } from "@/app/lib/format-section-date";
+import { SectionDate } from "@/app/components/ui/section-date";
 import { categoryHeaderTagLink } from "@/app/lib/typography/category-page";
 import type { CategoryTag } from "./types";
 
@@ -39,9 +39,7 @@ export function CategoryHeader({
             </nav>
           ) : null}
         </div>
-        <p className="hidden font-sans text-news-muted text-xs uppercase tracking-wide xl:block">
-          {formatSectionDate(new Date())}
-        </p>
+        <SectionDate className="hidden font-sans text-news-muted text-xs uppercase tracking-wide xl:block" />
       </SitePageWidth>
     </header>
   );

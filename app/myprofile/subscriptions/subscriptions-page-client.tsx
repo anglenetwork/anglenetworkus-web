@@ -40,13 +40,7 @@ function SubscriptionsPageContent() {
       throw new Error("Failed to load subscription data.");
     }
 
-    dispatch({
-      type: "load_success",
-      tier: status.effectiveTier,
-      originalTier: status.originalTier,
-      validUntil: status.validUntil,
-      status: status.status,
-    });
+    return status;
   }, []);
 
   useEffect(() => {
@@ -58,10 +52,21 @@ function SubscriptionsPageContent() {
   useEffect(() => {
     if (!authReady) return;
 
+    let cancelled = false;
+
     void (async () => {
       try {
-        await loadSubscription();
+        const status = await loadSubscription();
+        if (cancelled) return;
+        dispatch({
+          type: "load_success",
+          tier: status.effectiveTier,
+          originalTier: status.originalTier,
+          validUntil: status.validUntil,
+          status: status.status,
+        });
       } catch (e: unknown) {
+        if (cancelled) return;
         dispatch({
           type: "load_error",
           error: extractPostgrestMessage(
@@ -71,6 +76,10 @@ function SubscriptionsPageContent() {
         });
       }
     })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [authReady, loadSubscription]);
 
   async function handleCheckout(
@@ -97,12 +106,22 @@ function SubscriptionsPageContent() {
         body: JSON.stringify({ when: "period_end" }),
       });
 
-      const json = await response.json();
       if (!response.ok) {
+        const json = (await response.json().catch(() => ({}))) as {
+          error?: string;
+        };
         throw new Error(json.error || "Failed to cancel subscription");
       }
 
-      await loadSubscription();
+      await loadSubscription().then((status) => {
+        dispatch({
+          type: "load_success",
+          tier: status.effectiveTier,
+          originalTier: status.originalTier,
+          validUntil: status.validUntil,
+          status: status.status,
+        });
+      });
       dispatch({ type: "set_error", error: null });
     } catch (e: unknown) {
       const msg =

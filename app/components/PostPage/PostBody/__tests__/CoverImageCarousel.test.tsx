@@ -43,6 +43,7 @@ function makeImage(
   overrides: Partial<ResolvedArticleImage> & { src: string },
 ): ResolvedArticleImage {
   return {
+    key: overrides.key ?? overrides.src,
     alt: "Alt text",
     unoptimized: false,
     ...overrides,
@@ -127,5 +128,23 @@ describe("CoverImageCarousel", () => {
     expect(
       images.every((img) => img.getAttribute("data-priority") === "false"),
     ).toBe(true);
+  });
+
+  it("keeps distinct keys when two gallery slides share the same src", () => {
+    const sharedSrc = "https://cdn.example.com/shared.jpg";
+    render(
+      <CoverImageCarousel
+        coverImage={null}
+        galleryImages={[
+          makeImage({ src: sharedSrc, key: "gallery-a", credit: "First" }),
+          makeImage({ src: sharedSrc, key: "gallery-b", credit: "Second" }),
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("First")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Go to image 2" }));
+    expect(screen.getByText("Second")).toBeInTheDocument();
+    expect(screen.queryByText("First")).not.toBeInTheDocument();
   });
 });
