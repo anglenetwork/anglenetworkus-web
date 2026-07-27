@@ -3,7 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { normalizeExternalImageUrl } from "./normalize";
 
-export function isUnsplashNonCdnHostname(hostname: string): boolean {
+function isUnsplashNonCdnHostname(hostname: string): boolean {
   return hostname.replace(/^www\./, "") === "unsplash.com";
 }
 

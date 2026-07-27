@@ -1,4 +1,5 @@
 import type { TagsGlimpseItem } from "@/app/components/tags-glimpse";
+import type { CategoryTag } from "@/app/lib/category-page/get-category-tags";
 
 export interface Article {
   id: string;
@@ -19,11 +20,6 @@ export interface Article {
   imageBlurDataURL?: string;
   slug: string;
   href?: string;
-}
-
-export interface CategoryTag {
-  slug: string;
-  title: string;
 }
 
 export interface CategoryPageProps {

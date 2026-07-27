@@ -32,7 +32,7 @@ export function sectionLeadImageClassName(
 }
 
 /** At xl, center cells have pl+pr gutter; edge cells drop one side — trim lead img to match. */
-export const xlLeadImageEdgeWidth =
+const xlLeadImageEdgeWidth =
   "xl:[&:first-child_.sec-lead-img]:w-[calc(100%-2rem)] xl:[&:last-child_.sec-lead-img]:w-[calc(100%-2rem)]";
 
 export const xlLeadImageFirstEdgeWidth =

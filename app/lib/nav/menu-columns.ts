@@ -15,11 +15,6 @@ export type NavMenuCategory = {
   tags: NavMenuTag[];
 };
 
-/** @deprecated Column grouping is no longer used for display; kept for type compatibility. */
-export type NavMenuColumn = {
-  categories: NavMenuCategory[];
-};
-
 export type NavTagWithCategory = NavMenuTag & {
   categorySlug: string;
 };
