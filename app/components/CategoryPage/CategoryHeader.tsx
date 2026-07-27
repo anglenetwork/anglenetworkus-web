@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SitePageWidth } from "@/app/components/layout/site-page-width";
 import { SectionDate } from "@/app/components/ui/section-date";
 import { categoryHeaderTagLink } from "@/app/lib/typography/category-page";
-import type { CategoryTag } from "./types";
+import type { CategoryTag } from "@/app/lib/category-page/get-category-tags";
 
 interface CategoryHeaderProps {
   categoryName: string;

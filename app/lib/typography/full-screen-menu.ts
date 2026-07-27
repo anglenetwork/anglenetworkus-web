@@ -1,5 +1,5 @@
 /** Shared full-screen menu — tag links under each category */
-export const menuTagLink =
+const menuTagLink =
   "block rounded px-0 py-[3px] font-sans text-[15.5px] font-normal leading-[1.9] text-foreground transition-[color,transform] duration-150 hover:translate-x-0.5 hover:text-news-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-news-primary focus-visible:outline-offset-3 motion-reduce:transition-none motion-reduce:hover:translate-x-0";
 
 /** Below-xl accordion — category heading link */
@@ -19,7 +19,7 @@ export const menuSignInLink =
   "inline-flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-news-primary capitalize transition-colors hover:text-news-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-news-primary focus-visible:outline-offset-3";
 
 /** XL full-screen menu — category column heading link */
-export const menuCategoryHeading =
+const menuCategoryHeading =
   "font-display text-[19px] font-semibold tracking-tight text-foreground capitalize transition-colors hover:text-news-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-news-primary focus-visible:outline-offset-3 md:text-[21px]";
 
 export const xlMenuCategoryHeading = menuCategoryHeading;

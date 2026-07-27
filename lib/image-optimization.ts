@@ -121,7 +121,7 @@ export function parseWikimediaCommonsUrl(
 }
 
 /** Build a canonical Commons /thumb/ URL for a source file at the given width. */
-export function buildWikimediaThumbUrl(
+function buildWikimediaThumbUrl(
   hash: string,
   filename: string,
   width: number,
@@ -156,7 +156,7 @@ export function parseWikimediaCommonsFilePathFilename(
 }
 
 /** MD5-based Commons storage path (`{hash[0]}/{hash[0..1]}/{filename}`). */
-export function wikimediaCommonsPathFromFilename(filename: string): {
+function wikimediaCommonsPathFromFilename(filename: string): {
   hash: string;
   pathFilename: string;
 } {
@@ -172,7 +172,7 @@ export function wikimediaCommonsPathFromFilename(filename: string): {
  * Build a snapped /thumb/ URL from a
  * `Special:FilePath/...` page links (not handled by upload.wikimedia.org parsing).
  */
-export function getWikimediaThumbnailFromCommonsFilePathUrl(
+function getWikimediaThumbnailFromCommonsFilePathUrl(
   originalUrl: string,
   maxWidth: number = 1200,
 ): string | null {
