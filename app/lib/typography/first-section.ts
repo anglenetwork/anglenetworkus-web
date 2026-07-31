@@ -2,11 +2,11 @@
 const angleTitleHover = "transition-colors group-hover:text-angle-inkSoft";
 
 /** Single responsive lead headline above the Just In / Hero / Right rail grid. */
-export const leadHeadlineTitle = `mx-auto max-w-[900px] text-center font-display text-[36px] font-bold leading-[1.04] tracking-[-0.5px] text-angle-ink lg:text-[48px] lg:tracking-[-1.5px] ${angleTitleHover}`;
+export const leadHeadlineTitle = `mx-auto max-w-[900px] text-center font-display text-[36px] font-bold leading-none tracking-[-0.5px] text-angle-ink lg:text-[48px] lg:leading-tight lg:tracking-[-1.5px] ${angleTitleHover}`;
 
-/** "JUST IN" kicker label next to the outlined red dot. */
+/** "JUST IN" kicker label with filled red dot prefix (matches other landing section headers). */
 export const justInLabel =
-  "font-sans text-xs font-bold uppercase tracking-[0.12em] leading-none text-angle-ink";
+  "mb-6 flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.12em] leading-none text-angle-ink before:size-[7px] before:shrink-0 before:rounded-full before:bg-angle-red before:content-['']";
 
 /** Just In list-item headlines (uniform size for every row, including the lead). */
 export const justInHeadline = `font-display text-[17px] font-semibold leading-[1.32] tracking-[-0.2px] text-angle-ink ${angleTitleHover}`;
@@ -49,6 +49,6 @@ export const mobileFeatureHeadline = `mb-2.5 font-display text-[21px] font-bold 
 export const mobileItemTime =
   "font-mono text-xs font-bold tracking-[0.02em] text-angle-inkSoft";
 
-/** Mobile front — "Just in" section divider label. */
+/** Mobile front — "Just in" section divider label with filled red dot prefix. */
 export const mobileSectionLabel =
-  "flex items-center gap-2.5 font-sans text-xs font-bold uppercase tracking-[0.11em] leading-none text-angle-ink";
+  "flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.11em] leading-none text-angle-ink before:size-[7px] before:shrink-0 before:rounded-full before:bg-angle-red before:content-['']";

@@ -25,6 +25,7 @@ const config: Config = {
           "system-ui",
           "sans-serif",
         ],
+        brand: ["var(--font-brand)", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "Georgia", "serif"],
         mono: [
           "var(--font-mono)",
@@ -121,15 +122,10 @@ const config: Config = {
             height: "0",
           },
         },
-        tickerPulse: {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.3", transform: "scale(0.65)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "ticker-pulse": "tickerPulse 1.6s infinite",
       },
     },
   },

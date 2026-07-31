@@ -238,13 +238,7 @@ function MobileThumbRow({
 function MobileSectionLabel() {
   return (
     <div className="divider-dashed pt-[26px] pb-1.5">
-      <div className={mobileSectionLabel}>
-        <span
-          className="block size-2 shrink-0 rounded-full border-2 border-angle-red"
-          aria-hidden
-        />
-        Just in
-      </div>
+      <div className={mobileSectionLabel}>Just in</div>
     </div>
   );
 }
