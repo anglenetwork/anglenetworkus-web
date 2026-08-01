@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { toPlainText, type PortableTextBlock } from "next-sanity";
 import { draftMode, headers } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
+import { brandFont } from "@/app/lib/fonts/brand";
 import { displayFont } from "@/app/lib/fonts/display";
 import { monoFont } from "@/app/lib/fonts/mono";
 import { sansFont } from "@/app/lib/fonts/sans";
@@ -83,7 +84,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${sansFont.variable} ${displayFont.variable} ${monoFont.variable}`}
+        className={`${sansFont.variable} ${displayFont.variable} ${brandFont.variable} ${monoFont.variable}`}
       >
         <section className="min-h-screen">
           {isDraftMode && !isStudioRoute && (

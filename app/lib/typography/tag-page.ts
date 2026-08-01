@@ -5,10 +5,6 @@ import { homepageArticleTitleLink } from "./homepage-article-links";
 export const tagPageTitle =
   "font-bold font-display text-[38px] text-news-text leading-[0.9] tracking-[-2px] sm:text-[52px] xl:text-[72px]";
 
-/** Tag page header — date meta */
-export const tagPageDateMeta =
-  "font-mono text-xs text-news-muted tracking-wide";
-
 /** Tag page — sidebar mini item headline (02–05) */
 export const tagSidebarMiniHeadline = `font-semibold font-display text-[17px] text-news-text leading-[1.28] tracking-[-0.2px] ${homepageArticleTitleLink}`;
 

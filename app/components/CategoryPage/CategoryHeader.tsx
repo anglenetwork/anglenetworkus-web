@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SitePageWidth } from "@/app/components/layout/site-page-width";
-import { SectionDate } from "@/app/components/ui/section-date";
 import { categoryHeaderTagLink } from "@/app/lib/typography/category-page";
 import type { CategoryTag } from "@/app/lib/category-page/get-category-tags";
 
@@ -12,12 +11,11 @@ interface CategoryHeaderProps {
 
 export function CategoryHeader({
   categoryName,
-  categoryDescription,
   categoryTags,
 }: CategoryHeaderProps) {
   return (
     <header className="border-news-text border-b bg-news-background">
-      <SitePageWidth className="flex flex-col gap-4 pt-[26px] pb-[18px] sm:pb-7 xl:flex-row xl:items-baseline xl:justify-between xl:pt-7">
+      <SitePageWidth className="flex flex-col gap-4 pt-[26px] pb-[18px] sm:pb-7 xl:pt-7">
         <div className="max-sm:contents sm:flex sm:min-w-0 sm:items-baseline sm:gap-x-6">
           <h1 className="shrink-0 font-bold font-display text-[38px] text-news-text capitalize leading-none tracking-[-2px] sm:text-[52px] xl:text-[72px]">
             {categoryName}
@@ -39,7 +37,6 @@ export function CategoryHeader({
             </nav>
           ) : null}
         </div>
-        <SectionDate className="hidden font-sans text-news-muted text-xs uppercase tracking-wide xl:block" />
       </SitePageWidth>
     </header>
   );

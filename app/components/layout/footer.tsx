@@ -24,7 +24,7 @@ export function Footer({ menuCategories }: FooterProps) {
             href="/"
             className="inline-block transition-opacity hover:opacity-80"
           >
-            <Wordmark theme="dark" titleClassName="text-[2rem] leading-none" />
+            <Wordmark theme="dark" size="footer" />
           </Link>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

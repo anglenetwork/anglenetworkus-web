@@ -32,13 +32,7 @@ export function LeftColumnLanding({ justInNews }: LeftColumnLandingProps) {
   return (
     <div className="flex h-full flex-col px-6 py-9 lg:py-10 lg:pr-8 lg:pl-0">
       <div>
-        <div className="mb-6 flex items-center gap-2.5">
-          <span
-            className="block size-2 shrink-0 rounded-full border-2 border-angle-red"
-            aria-hidden
-          />
-          <span className={justInLabel}>Just in</span>
-        </div>
+        <div className={justInLabel}>Just in</div>
 
         <div className="flex flex-col">
           {articles.map((post, index) => {
